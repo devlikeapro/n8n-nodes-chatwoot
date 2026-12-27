@@ -1,4 +1,5 @@
 import {INodeType, INodeTypeDescription, NodeConnectionTypes} from 'n8n-workflow';
+import { withAccountParameters } from './accountParameters';
 import properties from "./openapi/resources";
 
 export class ChatWoot implements INodeType {
@@ -29,6 +30,6 @@ export class ChatWoot implements INodeType {
             },
             baseURL: '={{$credentials.url}}',
         },
-        properties: properties,
+        properties: withAccountParameters(properties),
     };
 }
