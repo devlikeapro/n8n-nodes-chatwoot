@@ -57,6 +57,15 @@ Install [the community node package in your n8n instance](https://docs.n8n.io/in
 2. Add **ChatWoot API** **credentials** in **n8n**.
 3. Create a new workflow with the **ChatWoot** node.
 
+For a Chatwoot instance with multiple accounts, use **Conversations** to list
+conversations or **Messages** to send a message. Choose a [user token](#user)
+with access to the account. Set **Account ID** to a number or use an n8n
+expression such as `{{ $json.account_id }}` to select the account for each item.
+For a message, also set **Conversation ID**.
+
+**Conversations API** and **Messages API** use the public inbox endpoints.
+These URLs use inbox and contact identifiers and have no Account ID field.
+
 ## Credentials
 There are few types of credentials (accounts) that you can use to authenticate with ChatWoot API.
 
